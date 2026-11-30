@@ -74,8 +74,8 @@ class openkis_geoconverter extends stdClass
         //$coordtype=strtoupper("$coordtype");
         if (!isset(Proj4php::$defs[strtoupper($coordtype)]))
         {
-            echo "\n/*todo: |$coordtype|   $lat_y,$lon_x **/";
-            echo "\n/*n: $coordtype   $lat_y,$lon_x **/";
+            // to the server log, not echoed: the echo ended up as text in the public pages
+            error_log("openkis_geoconverter: unknown coordinates type |$coordtype| $lat_y,$lon_x");
             if (strstr($lat_y, ".") || strstr($lat_y, ",") || strstr($lat_y, "°"))
                 $coordtype = "GEOWGS84";
             else
