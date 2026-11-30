@@ -367,7 +367,10 @@ Sotto ogni campo c'è una breve spiegazione. I campi sono raggruppati:
   note, descrizione, itinerario, sequenza pozzi, fauna, meteorologia, geologia, storia.
 - **Immagine ingresso** e **autori** dei testi e della foto.
 - **Note relative a questa versione della scheda**: una riga che spiega la modifica; resta
-  nello storico.
+  nello storico. Sopra il campo si legge la nota della versione attuale, il campo parte vuoto:
+  se lo si lascia vuoto la nuova versione non ha nota. Quando si accetta una proposta la nota
+  la scrive il gestionale («Modifica approvata da … su richiesta di …»), dopo quella
+  dell'autore se l'ha messa.
 
 *Salva* registra la scheda, *Annulla* esce senza salvare.
 

@@ -355,7 +355,10 @@ Each field has a short help text below it. The fields are grouped:
   description, access route, sequence of shafts, fauna, meteorology, geology, history.
 - **Entrance image** and **authors** of the texts and of the photo.
 - **Notes on this version of the record**: one line explaining the change; it stays in the
-  history.
+  history. The note of the current version is shown above the field, which starts empty:
+  left empty, the new version has no note. When a proposal is accepted the note is written
+  by the system ("Change approved by … at the request of …"), after the note of the author
+  if there is one.
 
 *Save* stores the record, *Cancel* leaves without saving.
 
