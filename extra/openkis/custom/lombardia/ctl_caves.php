@@ -604,6 +604,7 @@
         <name>changelog</name>
         <frm_it>Note relative a questa versione della scheda</frm_it>
         <type>string</type>
+        <frm_type>versionnote</frm_type>
         <frm_show>1</frm_show>
         <frm_size>80</frm_size>
     </field>
