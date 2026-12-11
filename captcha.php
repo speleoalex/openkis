@@ -7,7 +7,7 @@
  * @license http://opensource.org/licenses/gpl-license.php GNU General Public License
  */
 ob_start();
-require_once "include/flatnux.php";
+require_once "loadfinis.php";
 $CONFIG=array();
 $t=FN_GetParam("t",$_GET,"html");
 if ($t== "")

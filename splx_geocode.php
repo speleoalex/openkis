@@ -98,22 +98,22 @@ $address=FN_GetParam("address",$_GET);
 
     if (!empty($ret['regione']))
     {
-        $num_grotte=FN_XMDBQuery("SELECT count(*) AS c FROM ctl_DBCAVE");
+        $num_grotte=FN_XMETADBQuery("SELECT count(*) AS c FROM ctl_DBCAVE");
         $ret['grotte_in_regione']=isset($num_grotte[0]['c']) ? $num_grotte[0]['c'] : "";
     }
     if (!empty($ret['provincia']))
     {
-        $num_grotte=FN_XMDBQuery("SELECT count(*) AS c FROM ctl_DBCAVE WHERE PROV LIKE '{$ret['provincia']}'");
+        $num_grotte=FN_XMETADBQuery("SELECT count(*) AS c FROM ctl_DBCAVE WHERE PROV LIKE '{$ret['provincia']}'");
         $ret['grotte_in_provincia']=isset($num_grotte[0]['c']) ? $num_grotte[0]['c'] : "";
     }
     if (!empty($ret['comune']))
     {
-        $num_grotte=FN_XMDBQuery("SELECT count(*) AS c FROM ctl_DBCAVE WHERE COMUNE LIKE '".strtoupper($ret['comune'])."' ");
+        $num_grotte=FN_XMETADBQuery("SELECT count(*) AS c FROM ctl_DBCAVE WHERE COMUNE LIKE '".strtoupper($ret['comune'])."' ");
         $ret['grotte_in_comune']=isset($num_grotte[0]['c']) ? $num_grotte[0]['c'] : "";
     }
     if (!empty($ret['localita']))
     {
-        $num_grotte=FN_XMDBQuery("SELECT count(*) AS c FROM ctl_DBCAVE WHERE LOCAL LIKE '".strtoupper($ret['localita'])."' ");
+        $num_grotte=FN_XMETADBQuery("SELECT count(*) AS c FROM ctl_DBCAVE WHERE LOCAL LIKE '".strtoupper($ret['localita'])."' ");
         $ret['grotte_in_localita']=isset($num_grotte[0]['c']) ? $num_grotte[0]['c'] : "";
     }
 
