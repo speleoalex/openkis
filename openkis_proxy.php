@@ -189,7 +189,7 @@ function getWebPage($url)
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if (in_array($code, array(301, 302, 303, 307, 308)) && $location)
         {
-            curl_close($ch);
+            if (PHP_VERSION_ID < 80000) curl_close($ch);
             $url = $location;
             continue;
         }
@@ -225,7 +225,7 @@ function getWebPage($url)
     $err = curl_errno($ch);
     $errmsg = curl_error($ch);
     $header = curl_getinfo($ch);
-    curl_close($ch);
+    if (PHP_VERSION_ID < 80000) curl_close($ch);
     $header['errno'] = $err;
     $header['errmsg'] = $errmsg;
     $header['content'] = $data;

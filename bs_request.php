@@ -111,6 +111,6 @@ function bs_request_get($url)
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
     curl_setopt($ch, CURLOPT_TIMEOUT, 15);
     $result = curl_exec($ch);
-    curl_close($ch);
+    if (PHP_VERSION_ID < 80000) curl_close($ch);
     return ($result === false) ? "" : $result;
 }

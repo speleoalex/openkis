@@ -954,7 +954,7 @@ function _build_tile_map($lat, $lon, $zoom, $w, $h)
             $dx = $cx - $xpx_offset + ($tx * 256);
             $dy = $cy - $ypx_offset + ($ty * 256);
             imagecopy($img, $tile_img, $dx, $dy, 0, 0, 256, 256);
-            imagedestroy($tile_img);
+            if (PHP_VERSION_ID < 80000) imagedestroy($tile_img);
         }
     }
     return $img;
@@ -997,7 +997,7 @@ function _build_static_map($data)
             if (isset($img) && $img) {
                 _draw_marker($img, intval($w / 2), intval($h / 2));
                 imagepng($img, $cachefile);
-                imagedestroy($img);
+                if (PHP_VERSION_ID < 80000) imagedestroy($img);
             }
         }
     } else {
@@ -1012,7 +1012,7 @@ function _build_static_map($data)
             if ($img) {
                 _draw_marker($img, intval($w / 2), intval($h / 2));
                 imagepng($img, $cachefile);
-                imagedestroy($img);
+                if (PHP_VERSION_ID < 80000) imagedestroy($img);
             }
         }
     }
@@ -1161,6 +1161,6 @@ function getWebPage($url)
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
     $content = curl_exec($ch);
-    curl_close($ch);
+    if (PHP_VERSION_ID < 80000) curl_close($ch);
     return $content;
 }

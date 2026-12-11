@@ -1198,7 +1198,7 @@ function mcp_FetchFile($args, $src, $field = "")
             curl_setopt($ch, CURLOPT_USERAGENT, "OpenKIS MCP");
             $ok = curl_exec($ch);
             $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-            curl_close($ch);
+            if (PHP_VERSION_ID < 80000) curl_close($ch);
             fclose($fp);
             if (!$ok || $status >= 400)
                 throw new McpToolError("download failed (HTTP $status)");

@@ -113,7 +113,7 @@ function openkis_FileMime($real, $name)
         if ($fi)
         {
             $mime = @finfo_file($fi, $real);
-            @finfo_close($fi);
+            if (PHP_VERSION_ID < 80100) @finfo_close($fi);
         }
     }
     $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
